@@ -1,0 +1,7 @@
+pymongo
+mysql-connector-python
+pandas
+numpy
+matplotlib
+python-dotenv
+ipykernel
