@@ -85,7 +85,7 @@ true answer. "30-day readmission" means `readmitted = "<30"`.
 | ID | Query | Grouped by | Groups | Answer type | Why it is in the set |
 |---|---|---|---:|---|---|
 | Q1 | 30-day readmission rate, all patients | none | 1 | rate | Headline number, large group |
-| Q2 | 30-day readmission rate by age band | age | 10 | rate | QI grouping, main example in the brief |
+| Q2 | 30-day readmission rate by age band | age | 10 | rate | QI grouping, the study's headline example |
 | Q3 | Patient count by age band | age | 10 | count | Simple QI count, includes small band [0-10) |
 | Q4 | Patient count by race and gender | race, gender | 12 | count | Two QIs crossed, smaller cells |
 | Q5 | 30-day readmission rate by admission type | admission_type_id | 8 | rate | QI with rare values (types 4 and 7) |
