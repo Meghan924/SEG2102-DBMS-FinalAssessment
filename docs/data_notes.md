@@ -10,7 +10,7 @@ Direct identifiers (removed in every released view):
 - encounter_id
 - patient_nbr
 
-Candidate quasi-identifiers (to confirm with the uniqueness check in Phase 1):
+Quasi-identifiers (all six confirmed by the Phase 1 uniqueness check, see docs/analysis_queries.md):
 - age (already in 10-year bands)
 - race (about 2% missing, treat as "Unknown")
 - gender
@@ -26,10 +26,10 @@ Sensitive attributes:
 
 ## Cleaning decisions
 
-- Keep only the first encounter per patient, so each person appears once (about 71,500 rows).
+- Keep only the first encounter per patient (lowest encounter_id per patient_nbr), so each person appears once: 101,766 encounters become 71,518 patients.
 - Read the CSV with na_values="?" and keep_default_na=False. "None" in A1Cresult and max_glu_serum means the test was not done, not missing data.
 - Drop weight (about 97% missing).
-- Drop the few rows where gender is "Unknown/Invalid".
+- Drop the 3 rows where gender is "Unknown/Invalid" (keep only Male and Female): 71,518 patients become 71,515. This is the cleaned set used in every experiment.
 - Treat missing race and payer_code as "Unknown".
 
 ## Notes for Phase 1
