@@ -1,0 +1,7 @@
+column,distinct_values,rare_values_lt10,patients_in_rare_values,rare_values
+age,10,0,0,
+race,6,0,0,
+gender,2,0,0,
+payer_code,18,1,1,FR (1)
+admission_type_id,8,1,9,4 (9)
+admission_source_id,17,6,17,"10 (7), 22 (4), 14 (2), 25 (2), 11 (1), 13 (1)"

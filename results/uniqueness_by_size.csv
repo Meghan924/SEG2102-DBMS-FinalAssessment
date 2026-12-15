@@ -1,0 +1,4 @@
+qi_set,n_qis,rows,classes,smallest_class,pct_unique,pct_class_lt5,pct_class_lt10
+age + race + gender + payer_code + admission_type_id + admission_source_id,6,10000,2017,1,10.48,24.75,39.15
+age + race + gender + payer_code + admission_type_id + admission_source_id,6,40000,3864,1,4.2,11.28,19.16
+age + race + gender + payer_code + admission_type_id + admission_source_id,6,71515,4994,1,2.81,8.05,13.38

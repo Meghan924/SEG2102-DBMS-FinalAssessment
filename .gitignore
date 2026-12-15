@@ -225,3 +225,8 @@ __marimo__/
 # project data (download from UCI, never commit)
 data/*
 !data/README.md
+
+# Local only: Claude Code files and course material
+CLAUDE.md
+.claude/
+private/
