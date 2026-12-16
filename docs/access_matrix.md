@@ -72,7 +72,8 @@ pre-computed answers to Q1-Q12.
 
 Each test logs in as one user and tries one action. A test passes when the result is what the matrix says:
 the read works, or the database refuses it. Refusals are checked by error code: MongoDB `Unauthorized` (code 13),
-MySQL 1142 (table access denied) or 1143 (column access denied). A failed login (T15) is checked by its own code:
+MySQL 1142 (table access denied) or 1143 (column access denied). A row or document that breaks a validation rule (T18) is refused
+with MongoDB code 121 (DocumentValidationFailure) or MySQL 3819 (check constraint violated). A failed login (T15) is checked by its own code:
 MongoDB `AuthenticationFailed` (code 18), MySQL 1045 (access denied for user). Every test runs in both DBMSs; results go to
 `results/access_tests.csv` (role, test, DBMS, expected, actual, pass).
 
