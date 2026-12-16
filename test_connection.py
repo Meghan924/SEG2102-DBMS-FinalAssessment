@@ -5,8 +5,10 @@ import mysql.connector
 
 load_dotenv()
 
-# MongoDB
-mongo = MongoClient(os.getenv("MONGO_URI"), serverSelectionTimeoutMS=5000)
+# MongoDB (auth is on, so log in as the admin user; see mongodb/connect.py)
+mongo = MongoClient(os.getenv("MONGO_URI"), username=os.getenv("MONGO_ADMIN_USER"),
+                    password=os.getenv("MONGO_ADMIN_PASSWORD"), authSource="admin",
+                    serverSelectionTimeoutMS=5000)
 print("MongoDB version:", mongo.server_info()["version"])
 
 # MySQL

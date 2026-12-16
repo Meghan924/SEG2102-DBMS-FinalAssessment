@@ -11,7 +11,8 @@ fields. In the k-anonymous collections the extra-field rule also means encounter
 be stored there.
 
 Collections are dropped and rebuilt on every run, so running it twice gives the same result.
-The connection string is read from .env (MONGO_URI) with python-dotenv.
+Connects as the admin user (mongodb/connect.py, logins from .env). Before auth is switched on it
+connects without a login.
 
 Run from the repo root (after experiments/prepare_data.py and privacy/mondrian.py):
     .venv\\Scripts\\python.exe mongodb\\load_data.py
@@ -22,11 +23,10 @@ import time
 from pathlib import Path
 
 import pandas as pd
-from dotenv import load_dotenv
-from pymongo import MongoClient
 from pymongo.errors import WriteError
 
-DB_NAME = "hospital_privacy"
+from connect import admin_db, no_login_db
+
 K_VALUES = [2, 5, 10, 25, 50]
 SIZES = {"10k": "sample_10k.csv", "40k": "sample_40k.csv", "full": "clean_full.csv"}
 
@@ -167,9 +167,8 @@ def check_validation(db):
 
 
 def main():
-    load_dotenv()
-    client = MongoClient(os.getenv("MONGO_URI"), serverSelectionTimeoutMS=5000)
-    db = client[DB_NAME]
+    # Use the admin login once it is in .env; before that (auth still off) connect without one
+    db = admin_db() if os.getenv("MONGO_ADMIN_USER") else no_login_db()
 
     for size, file in SIZES.items():
         raw = read_csv(DATA / file)
@@ -187,7 +186,7 @@ def main():
     print("Validation check, age 'abc' in patients_raw_10k:", check_validation(db))
     # Count the patient collections that are really in the database now (not a fixed number)
     in_db = [n for n in db.list_collection_names() if n.startswith("patients_")]
-    print(f"Done: {len(in_db)} patient collections now in {DB_NAME}")
+    print(f"Done: {len(in_db)} patient collections now in {db.name}")
 
 
 if __name__ == "__main__":

@@ -61,17 +61,19 @@ How each DBMS enforces it:
 
 Logins and passwords are kept in `.env` and read with python-dotenv. They are never written in code or in this file.
 
-## 4. Still to decide
+## 4. How dp_answers is filled
 
-- How the DP service reads raw data to compute `dp_answers` (planned for 17 Dec). Either (A) a separate service
-  account with read on `patients_raw_{size}` answers queries as they arrive, or (B) admin computes all noisy
-  answers once and writes them to `dp_answers`. Either way the researcher reads only `dp_answers`.
+The admin runs the differential privacy code once for every query, epsilon and seed and writes the noisy
+answers to `dp_answers`. There is no separate service account, so only clinician and admin can ever read raw data.
+The researcher reads only `dp_answers`. The cost is that a researcher cannot ask new questions, only read the
+pre-computed answers to Q1-Q12.
 
 ## 5. Tests that prove the matrix
 
 Each test logs in as one user and tries one action. A test passes when the result is what the matrix says:
 the read works, or the database refuses it. Refusals are checked by error code: MongoDB `Unauthorized` (code 13),
-MySQL 1142 (table access denied) or 1143 (column access denied). Every test runs in both DBMSs; results go to
+MySQL 1142 (table access denied) or 1143 (column access denied). A failed login (T15) is checked by its own code:
+MongoDB `AuthenticationFailed` (code 18), MySQL 1045 (access denied for user). Every test runs in both DBMSs; results go to
 `results/access_tests.csv` (role, test, DBMS, expected, actual, pass).
 
 | ID | User | Action | Expected |
