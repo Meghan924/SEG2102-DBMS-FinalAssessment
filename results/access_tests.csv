@@ -1,0 +1,36 @@
+test,dbms,user,action,expected,actual,passed
+T01,mongodb,clinician,find patients_raw_full,allowed,allowed,True
+T02,mongodb,clinician,find patients_k10_full,refused 13,refused 13,True
+T03,mongodb,clinician,insert and update patients_raw_full,refused 13 / refused 13,refused 13 / refused 13,True
+T04,mongodb,analyst,"find patients_k10_full, no identifiers",allowed,allowed,True
+T05,mongodb,analyst,find patients_raw_full,refused 13,refused 13,True
+T06,mongodb,analyst,find patients_masked_full,refused 13,refused 13,True
+T07,mongodb,analyst,$lookup patients_k10_full -> patients_raw_full,refused 13,refused 13,True
+T08,mongodb,analyst,create view over patients_raw_full,refused 13,refused 13,True
+T09,mongodb,analyst,update patients_k10_full,refused 13,refused 13,True
+T10,mongodb,researcher,find dp_answers,allowed,allowed,True
+T11,mongodb,researcher,"find patients_raw_full, patients_masked_full, patients_k10_full",refused 13 / refused 13 / refused 13,refused 13 / refused 13 / refused 13,True
+T12,mongodb,researcher,count patients_raw_full,refused 13,refused 13,True
+T13,mongodb,admin,find every object; create and drop a user,allowed,allowed,True
+T14,mongodb,no login,find patients_raw_full,refused 13,refused 13,True
+T15,mongodb,clinician,log in with a wrong password,refused 18,refused 18,True
+T16,mongodb,masking_reader,"find patients_masked_full, then patients_raw_full",allowed / refused 13,allowed / refused 13,True
+T18,mongodb,admin,insert a document with age 'abc',refused 121,refused 121,True
+T01,mysql,clinician,SELECT patients_raw_full,allowed,allowed,True
+T02,mysql,clinician,SELECT patients_k10_full,refused 1142,refused 1142,True
+T03,mysql,clinician,INSERT and UPDATE patients_raw_full,refused 1142 / refused 1142,refused 1142 / refused 1142,True
+T04,mysql,analyst,"SELECT patients_k10_full, no identifiers",allowed,allowed,True
+T05,mysql,analyst,SELECT patients_raw_full,refused 1142,refused 1142,True
+T06,mysql,analyst,SELECT patients_masked_full,refused 1142,refused 1142,True
+T07,mysql,analyst,JOIN patients_k10_full with patients_raw_full,refused 1142,refused 1142,True
+T08,mysql,analyst,CREATE VIEW over patients_raw_full,refused 1142,refused 1142,True
+T09,mysql,analyst,UPDATE patients_k10_full,refused 1142,refused 1142,True
+T10,mysql,researcher,SELECT dp_answers,allowed,allowed,True
+T11,mysql,researcher,"SELECT patients_raw_full, patients_masked_full, patients_k10_full",refused 1142 / refused 1142 / refused 1142,refused 1142 / refused 1142 / refused 1142,True
+T12,mysql,researcher,COUNT(*) patients_raw_full,refused 1142,refused 1142,True
+T13,mysql,admin,SELECT every object; create and drop a user,allowed,allowed,True
+T14,mysql,no login,SELECT patients_raw_full,refused 1045,refused 1045,True
+T15,mysql,clinician,log in with a wrong password,refused 1045,refused 1045,True
+T16,mysql,masking_reader,"SELECT patients_masked_full, then patients_raw_full",allowed / refused 1142,allowed / refused 1142,True
+T17,mysql,masking_reader,"SELECT allowed columns of patients_raw_full, then encounter_id, then SELECT *",allowed / refused 1143 / refused 1142,allowed / refused 1143 / refused 1142,True
+T18,mysql,admin,insert a row with age 'abc',refused 3819,refused 3819,True

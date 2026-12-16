@@ -95,7 +95,7 @@ MongoDB `AuthenticationFailed` (code 18), MySQL 1045 (access denied for user). E
 | T14 | no login | Read `patients_raw_full` | Refused |
 | T15 | clinician | Log in with a wrong password | Refused |
 | T16 | masking reader (test only) | Read `patients_masked_full`, then `patients_raw_full` | First allowed, second refused (checks that a view hides its source) |
-| T17 | masking reader, MySQL only | Read the allowed columns of `patients_raw_full`, then `SELECT *` | First allowed, second refused (column-level grant) |
+| T17 | masking reader, MySQL only | Read the allowed columns of `patients_raw_full`, then `encounter_id`, then `SELECT *` | First allowed; second refused with 1143 (column-level grant); third refused with 1142, because `SELECT *` needs a privilege on the whole table |
 | T18 | admin | Insert a document or row that breaks the validation rules (for example age `"abc"`) | Refused (data integrity) |
 
 T16 and T17 use a short-lived test user, created and dropped by the test script, so the "masking only" approach is
