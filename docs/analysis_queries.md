@@ -118,8 +118,8 @@ Notes on the definitions:
 
 - Q1 has no grouping.
 - Q2 to Q8 and Q11 group by quasi-identifiers. k-anonymity changes these columns, so we expect error here.
-- Q9, Q10 and Q12 group only by sensitive columns. k-anonymity leaves these columns as they are, so error
-  should come only from suppressed records. Differential privacy adds noise to all 12.
+- Q9, Q10 and Q12 group only by sensitive columns. k-anonymity leaves these columns as they are, and our
+  Mondrian suppresses no records, so these answers are exact. Differential privacy adds noise to all 12.
 
 ## 3. How each approach answers the queries
 
@@ -149,4 +149,7 @@ Settings from `private/project_context.md`:
 - epsilon = 0.1, 0.5, 1, 2, 5, with each DP run repeated 5 times (seeds 0 to 4) and the mean error reported
 - Data sizes: 10k, 40k and the full cleaned set (samples drawn with seed 42)
 
-How the privacy budget epsilon is split across the 12 queries is decided in Phase 4.
+Privacy budget: epsilon is the total for the whole release of 12 answers, because a researcher receives all of
+them together and budgets add up. Each query gets epsilon / 12. A rate or a mean splits its share in half between
+its numerator (count or clipped sum) and its denominator (count). Groups inside one query do not overlap, so each
+group uses the query's full share. Code: `privacy/queries.py` and `privacy/dp_service.py`.
