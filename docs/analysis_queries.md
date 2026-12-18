@@ -143,7 +143,7 @@ The error for one query is the mean relative error over its groups. If a true an
 (for example, Q5 admission type 7 has no 30-day readmissions), that group is left out of the mean
 and reported on its own with its absolute error.
 
-Settings from `private/project_context.md`:
+Settings used in the experiments:
 
 - k = 2, 5, 10, 25, 50
 - epsilon = 0.1, 0.5, 1, 2, 5, with each DP run repeated 5 times (seeds 0 to 4) and the mean error reported

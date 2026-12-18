@@ -212,7 +212,7 @@ def mysql_tests():
     sql(admin, f"GRANT SELECT ({', '.join(f'`{c}`' for c in cols)}) ON {my.DB_NAME}.{RAW} "
                "TO 'masking_reader'@'localhost'")
     reader = my.user_conn("masking_reader", password)
-    # Three steps (changed 16 Dec with Meghan's OK): SELECT * needs a table privilege, so MySQL answers it with 1142;
+    # Three steps: SELECT * needs a table privilege, so MySQL answers it with 1142;
     # naming an identifier column shows the column-level block itself (1143)
     record("T17", S, "masking_reader", f"SELECT allowed columns of {RAW}, then encounter_id, then SELECT *",
            ["allowed", "refused 1143", "refused 1142"],
