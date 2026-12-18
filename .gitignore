@@ -230,3 +230,7 @@ data/*
 CLAUDE.md
 .claude/
 private/
+
+# Local only: diagrams (draw.io source), removed before submission
+docs/diagrams/architecture.*
+docs/diagrams/methodology.*
