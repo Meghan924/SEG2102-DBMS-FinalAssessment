@@ -1,0 +1,20 @@
+﻿Test,User,Action,MongoDB,MongoDB pass,MySQL,MySQL pass
+T01,clinician,Read patients_raw_full,allowed,yes,allowed,yes
+T02,clinician,Read patients_k10_full,refused (13),yes,refused (1142),yes
+T03,clinician,Insert or update a row in patients_raw_full,refused (13) x2,yes,refused (1142) x2,yes
+T04,analyst,Read patients_k10_full,allowed,yes,allowed,yes
+T05,analyst,Read patients_raw_full,refused (13),yes,refused (1142),yes
+T06,analyst,Read patients_masked_full,refused (13),yes,refused (1142),yes
+T07,analyst,"Join from patients_k10_full to patients_raw_full ($lookup in MongoDB, JOIN in MySQL)",refused (13),yes,refused (1142),yes
+T08,analyst,Create a view over patients_raw_full,refused (13),yes,refused (1142),yes
+T09,analyst,Update a row in patients_k10_full,refused (13),yes,refused (1142),yes
+T10,researcher,Read dp_answers,allowed,yes,allowed,yes
+T11,researcher,"Read patients_raw_full, patients_masked_full or patients_k10_full",refused (13) x3,yes,refused (1142) x3,yes
+T12,researcher,Count rows in patients_raw_full (aggregate / SELECT COUNT(*)),refused (13),yes,refused (1142),yes
+T13,admin,Read every object; create and drop a test user,allowed,yes,allowed,yes
+T14,no login,Read patients_raw_full,refused (13),yes,refused (1045),yes
+T15,clinician,Log in with a wrong password,refused (18),yes,refused (1045),yes
+T16,masking reader (test only),"Read patients_masked_full, then patients_raw_full","allowed, then refused (13)",yes,"allowed, then refused (1142)",yes
+T17,"masking reader, MySQL only","Read the allowed columns of patients_raw_full, then encounter_id, then SELECT *",not run,-,"allowed, then refused (1143), then refused (1142)",yes
+T18,admin,"Insert a document or row that breaks the validation rules (for example age ""abc"")",refused (121),yes,refused (3819),yes
+Total,,,17 of 17 passed,,18 of 18 passed,
