@@ -1,0 +1,37 @@
+﻿10k: scored masked, 5 k-anonymous releases and 25 DP runs
+40k: scored masked, 5 k-anonymous releases and 25 DP runs
+full: scored masked, 5 k-anonymous releases and 25 DP runs
+ 10k dp     eps=0.1  median query error 0.8433
+ 10k dp     eps=0.5  median query error 0.4024
+ 10k dp     eps=1    median query error 0.2658
+ 10k dp     eps=2    median query error 0.1795
+ 10k dp     eps=5    median query error 0.0746
+ 10k kanon  k=2      median query error 0.0125
+ 10k kanon  k=5      median query error 0.0219
+ 10k kanon  k=10     median query error 0.0490
+ 10k kanon  k=25     median query error 0.0559
+ 10k kanon  k=50     median query error 0.0680
+ 10k masked          median query error 0.0000
+ 40k dp     eps=0.1  median query error 0.4800
+ 40k dp     eps=0.5  median query error 0.1862
+ 40k dp     eps=1    median query error 0.0925
+ 40k dp     eps=2    median query error 0.0462
+ 40k dp     eps=5    median query error 0.0185
+ 40k kanon  k=2      median query error 0.0124
+ 40k kanon  k=5      median query error 0.0261
+ 40k kanon  k=10     median query error 0.0331
+ 40k kanon  k=25     median query error 0.0467
+ 40k kanon  k=50     median query error 0.0626
+ 40k masked          median query error 0.0000
+full dp     eps=0.1  median query error 0.3655
+full dp     eps=0.5  median query error 0.1037
+full dp     eps=1    median query error 0.0518
+full dp     eps=2    median query error 0.0259
+full dp     eps=5    median query error 0.0104
+full kanon  k=2      median query error 0.0073
+full kanon  k=5      median query error 0.0256
+full kanon  k=10     median query error 0.0352
+full kanon  k=25     median query error 0.0438
+full kanon  k=50     median query error 0.0467
+full masked          median query error 0.0000
+Saved results/true_answers.csv, utility_group_errors.csv, utility_query_errors.csv

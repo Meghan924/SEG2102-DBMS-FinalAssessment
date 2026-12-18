@@ -1,0 +1,3 @@
+﻿dp_answers, size 10k: 2325 answers
+dp_answers, size 40k: 2325 answers
+dp_answers, size full: 2325 answers

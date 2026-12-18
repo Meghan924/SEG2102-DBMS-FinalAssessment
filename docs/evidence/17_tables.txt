@@ -1,0 +1,28 @@
+﻿Table A (results/table_access_tests.csv)
+ Test                       User                    MongoDB MongoDB pass                                             MySQL MySQL pass
+  T01                  clinician                    allowed          yes                                           allowed        yes
+  T02                  clinician               refused (13)          yes                                    refused (1142)        yes
+  T03                  clinician            refused (13) x2          yes                                 refused (1142) x2        yes
+  T04                    analyst                    allowed          yes                                           allowed        yes
+  T05                    analyst               refused (13)          yes                                    refused (1142)        yes
+  T06                    analyst               refused (13)          yes                                    refused (1142)        yes
+  T07                    analyst               refused (13)          yes                                    refused (1142)        yes
+  T08                    analyst               refused (13)          yes                                    refused (1142)        yes
+  T09                    analyst               refused (13)          yes                                    refused (1142)        yes
+  T10                 researcher                    allowed          yes                                           allowed        yes
+  T11                 researcher            refused (13) x3          yes                                 refused (1142) x3        yes
+  T12                 researcher               refused (13)          yes                                    refused (1142)        yes
+  T13                      admin                    allowed          yes                                           allowed        yes
+  T14                   no login               refused (13)          yes                                    refused (1045)        yes
+  T15                  clinician               refused (18)          yes                                    refused (1045)        yes
+  T16 masking reader (test only) allowed, then refused (13)          yes                      allowed, then refused (1142)        yes
+  T17 masking reader, MySQL only                    not run            - allowed, then refused (1143), then refused (1142)        yes
+  T18                      admin              refused (121)          yes                                    refused (3819)        yes
+Total                                       17 of 17 passed                                                18 of 18 passed           
+
+Table B (results/table_tiered_summary.csv): full size, 10k in brackets
+                 Role             Release Expected linkage success (%) Attribute disclosure (%) Weighted query error (%) MongoDB latency (ms) MySQL latency (ms)
+            clinician            raw data       IDs shown (authorised)   IDs shown (authorised)                0 (exact)         224.4 (34.3)       125.5 (20.0)
+              analyst k-anonymous, k = 10                  1.75 (3.97)                0.1 (0.0)                4.3 (6.8)         440.2 (67.0)       449.5 (68.3)
+           researcher   DP answers, ε = 1             no rows released         no rows released               1.6 (10.3)            8.8 (8.3)          5.5 (5.9)
+(comparison, no role)         masked view                 6.10 (20.65)               4.6 (17.3)                0 (exact)         223.7 (34.5)       136.1 (21.5)

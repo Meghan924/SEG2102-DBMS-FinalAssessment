@@ -1,0 +1,21 @@
+﻿patients_raw_10k    10000 rows   3.21s
+patients_k2_10k     10000 rows   4.10s
+patients_k5_10k     10000 rows   3.75s
+patients_k10_10k    10000 rows   3.54s
+patients_k25_10k    10000 rows   3.63s
+patients_k50_10k    10000 rows   3.73s
+patients_raw_40k    40000 rows  11.85s
+patients_k2_40k     40000 rows  13.60s
+patients_k5_40k     40000 rows  13.54s
+patients_k10_40k    40000 rows  13.79s
+patients_k25_40k    40000 rows  14.14s
+patients_k50_40k    40000 rows  14.20s
+patients_raw_full   71515 rows  21.54s
+patients_k2_full    71515 rows  25.26s
+patients_k5_full    71515 rows  24.13s
+patients_k10_full   71515 rows  24.32s
+patients_k25_full   71515 rows  24.45s
+patients_k50_full   71515 rows  25.34s
+dp_answers           6975 rows   0.40s
+Validation check, age 'abc' in patients_raw_10k: refused, error 3819
+Done: 19 tables now in hospital_privacy

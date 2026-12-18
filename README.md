@@ -285,3 +285,55 @@ Draws the four result charts from the CSV files and builds the two report tables
 | `results/query_latency.csv`, `results/build_times.csv`, `charts/performance.png` | query time and load time | Fig. 6 |
 | `results/table_access_tests.csv` | the 18 access tests in both databases | Table A |
 | `results/table_tiered_summary.csv` | each role's release at k = 10 and epsilon = 1 | Table B |
+
+### Main results (full data set, 71,515 patients; 10,000-patient sample in brackets)
+
+From `results/table_tiered_summary.csv`, `results/access_tests.csv`, `results/query_latency.csv` and
+`results/build_times.csv`:
+
+| Role | Release | Expected linkage success | Attribute disclosure | Query error | Median query time, MongoDB / MySQL |
+|---|---|---|---|---|---|
+| clinician | raw data | IDs shown (authorised) | IDs shown (authorised) | 0 (exact) | 224.4 / 125.5 ms |
+| analyst | k-anonymous, k = 10 | 1.75% (3.97%) | 0.1% (0.0%) | 4.3% (6.8%) | 440.2 / 449.5 ms |
+| researcher | DP answers, epsilon = 1 | no rows released | no rows released | 1.6% (10.3%) | 8.8 / 5.5 ms |
+| comparison | masked view (IDs removed) | 6.10% (20.65%) | 4.6% (17.3%) | 0 (exact) | 223.7 / 136.1 ms |
+
+- Access control: all 18 tests passed in MongoDB (17 of 17; T17 is MySQL only) and in MySQL (18 of 18).
+- All 576 benchmark answer sets returned by the databases matched the Python results.
+- Loading the full raw data took 9.1 s in MongoDB and 21.2 s in MySQL.
+
+![Linkage risk](results/charts/linkage_risk.png)
+![Query error](results/charts/query_error.png)
+![Privacy-utility trade-off](results/charts/privacy_utility_tradeoff.png)
+![Performance](results/charts/performance.png)
+
+## Execution evidence
+
+Every step above was run on 18 December 2026 from commit `0229e16`, following this README in the VS Code terminal
+(Windows PowerShell). The screenshots in `docs/evidence/` show each command and its full output; the prompt shows the
+date and time of every command. Next to each screenshot is a text copy of the same output (`.txt`), saved by the
+command itself. The results in `results/` are the ones this run produced.
+
+| Step | Script | Screenshot | Output text | Results it produced |
+|---|---|---|---|---|
+| Setup 7 | `test_connection.py` | [01_environment.png](docs/evidence/01_environment.png) | [01_environment.txt](docs/evidence/01_environment.txt) | software versions |
+| 1 | `experiments/prepare_data.py` | [02_prepare_data.png](docs/evidence/02_prepare_data.png) | [02_prepare_data.txt](docs/evidence/02_prepare_data.txt) | `data/` (not committed) |
+| 2 | `notebooks/02_uniqueness_check.ipynb` | [03_uniqueness_notebook.png](docs/evidence/03_uniqueness_notebook.png) to [\_9](docs/evidence/03_uniqueness_notebook_9.png) | (in the screenshots) | `results/uniqueness_*.csv`, two charts |
+| 3 | `privacy/mondrian.py` | [04_mondrian.png](docs/evidence/04_mondrian.png) | [04_mondrian.txt](docs/evidence/04_mondrian.txt) | `results/kanon_summary.csv` |
+| 4 | `privacy/dp_service.py` | [05_dp_service.png](docs/evidence/05_dp_service.png) | [05_dp_service.txt](docs/evidence/05_dp_service.txt) | `results/dp_answers_*.csv`, `results/dp_summary.csv` |
+| 5 | `mongodb/load_data.py` | [06_mongodb_load.png](docs/evidence/06_mongodb_load.png) | [06_mongodb_load.txt](docs/evidence/06_mongodb_load.txt) | MongoDB collections |
+| 5 | `mongodb/load_dp_answers.py` | [07_mongodb_dp_answers.png](docs/evidence/07_mongodb_dp_answers.png) | [07_mongodb_dp_answers.txt](docs/evidence/07_mongodb_dp_answers.txt) | MongoDB `dp_answers` |
+| 5 | `mongodb/setup_roles.py` | [08_mongodb_roles.png](docs/evidence/08_mongodb_roles.png) | [08_mongodb_roles.txt](docs/evidence/08_mongodb_roles.txt) | MongoDB views, roles, users |
+| 6 | `mysql/mysql_create_admin.py` | [09_mysql_admin.png](docs/evidence/09_mysql_admin.png) | [09_mysql_admin.txt](docs/evidence/09_mysql_admin.txt) | MySQL admin user |
+| 6 | `mysql/mysql_load_data.py` | [10_mysql_load.png](docs/evidence/10_mysql_load.png) | [10_mysql_load.txt](docs/evidence/10_mysql_load.txt) | MySQL tables |
+| 6 | `mysql/mysql_setup_roles.py` | [11_mysql_roles.png](docs/evidence/11_mysql_roles.png) | [11_mysql_roles.txt](docs/evidence/11_mysql_roles.txt) | MySQL views, roles, users |
+| 7 | `experiments/linkage_attack.py` | [12_linkage_attack.png](docs/evidence/12_linkage_attack.png) | [12_linkage_attack.txt](docs/evidence/12_linkage_attack.txt) | `results/linkage_attack.csv` |
+| 8 | `experiments/utility.py` | [13_utility.png](docs/evidence/13_utility.png) | [13_utility.txt](docs/evidence/13_utility.txt) | `results/utility_*.csv`, `results/true_answers.csv` |
+| 9 | `experiments/access_tests.py` | [14_access_tests.png](docs/evidence/14_access_tests.png) | [14_access_tests.txt](docs/evidence/14_access_tests.txt) | `results/access_tests.csv` |
+| 10 | `experiments/benchmark.py` | [15_benchmark.png](docs/evidence/15_benchmark.png), [15_benchmark_2.png](docs/evidence/15_benchmark_2.png) | [15_benchmark.txt](docs/evidence/15_benchmark.txt) | `results/query_latency.csv`, `results/build_times.csv`, `results/benchmark_setup.csv` |
+| 11 | `experiments/charts.py` | [16_charts.png](docs/evidence/16_charts.png) | [16_charts.txt](docs/evidence/16_charts.txt) | `results/charts/*.png` |
+| 11 | `experiments/tables.py` | [17_tables.png](docs/evidence/17_tables.png) | [17_tables.txt](docs/evidence/17_tables.txt) | `results/table_*.csv` |
+
+Every random step uses a fixed seed, so running the steps again gives the same results; only the timings differ a
+little between runs and machines. In this run every result except the timing columns came out identical to the
+previous run.

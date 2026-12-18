@@ -1,0 +1,6 @@
+﻿view patients_masked_10k   10000 rows, hides ['encounter_id', 'patient_nbr']
+view patients_masked_40k   40000 rows, hides ['encounter_id', 'patient_nbr']
+view patients_masked_full  71515 rows, hides ['encounter_id', 'patient_nbr']
+user clinician   logs in with role `clinician_role`@`%`  ['SELECT'] on 3 table(s): patients_raw_10k ...
+user analyst     logs in with role `analyst_role`@`%`  ['SELECT'] on 15 table(s): patients_k10_10k ...
+user researcher  logs in with role `researcher_role`@`%`  ['SELECT'] on 1 table(s): dp_answers

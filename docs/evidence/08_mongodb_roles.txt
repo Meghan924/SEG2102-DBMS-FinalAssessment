@@ -1,0 +1,7 @@
+﻿Auth check, read without login: refused, code 13
+view patients_masked_10k   10000 documents, hides ['encounter_id', 'patient_nbr']
+view patients_masked_40k   40000 documents, hides ['encounter_id', 'patient_nbr']
+view patients_masked_full  71515 documents, hides ['encounter_id', 'patient_nbr']
+user clinician   roles ['clinician_role']  ['find'] on 3 collection(s): patients_raw_10k ...
+user analyst     roles ['analyst_role']  ['find'] on 15 collection(s): patients_k2_10k ...
+user researcher  roles ['researcher_role']  ['find'] on 1 collection(s): dp_answers

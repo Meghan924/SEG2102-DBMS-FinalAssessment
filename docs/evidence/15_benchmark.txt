@@ -1,0 +1,55 @@
+﻿Query latency
+  mongodb 10k  raw        median of 12 queries    34.28 ms  answers match Python: 12/12
+  mongodb 10k  masked     median of 12 queries    34.45 ms  answers match Python: 12/12
+  mongodb 10k  kanon  k2  median of 12 queries    63.59 ms  answers match Python: 12/12
+  mongodb 10k  kanon  k5  median of 12 queries    64.08 ms  answers match Python: 12/12
+  mongodb 10k  kanon  k10 median of 12 queries    66.97 ms  answers match Python: 12/12
+  mongodb 10k  kanon  k25 median of 12 queries    73.08 ms  answers match Python: 12/12
+  mongodb 10k  kanon  k50 median of 12 queries    77.79 ms  answers match Python: 12/12
+  mongodb 10k  dp         median of 12 queries     8.28 ms  answers match Python: 12/12
+  mongodb 40k  raw        median of 12 queries   129.50 ms  answers match Python: 12/12
+  mongodb 40k  masked     median of 12 queries   128.10 ms  answers match Python: 12/12
+  mongodb 40k  kanon  k2  median of 12 queries   245.13 ms  answers match Python: 12/12
+  mongodb 40k  kanon  k5  median of 12 queries   241.74 ms  answers match Python: 12/12
+  mongodb 40k  kanon  k10 median of 12 queries   248.96 ms  answers match Python: 12/12
+  mongodb 40k  kanon  k25 median of 12 queries   270.13 ms  answers match Python: 12/12
+  mongodb 40k  kanon  k50 median of 12 queries   294.76 ms  answers match Python: 12/12
+  mongodb 40k  dp         median of 12 queries     8.42 ms  answers match Python: 12/12
+  mongodb full raw        median of 12 queries   224.40 ms  answers match Python: 12/12
+  mongodb full masked     median of 12 queries   223.72 ms  answers match Python: 12/12
+  mongodb full kanon  k2  median of 12 queries   430.52 ms  answers match Python: 12/12
+  mongodb full kanon  k5  median of 12 queries   440.59 ms  answers match Python: 12/12
+  mongodb full kanon  k10 median of 12 queries   440.22 ms  answers match Python: 12/12
+  mongodb full kanon  k25 median of 12 queries   454.14 ms  answers match Python: 12/12
+  mongodb full kanon  k50 median of 12 queries   472.88 ms  answers match Python: 12/12
+  mongodb full dp         median of 12 queries     8.77 ms  answers match Python: 12/12
+  mysql   10k  raw        median of 12 queries    19.96 ms  answers match Python: 12/12
+  mysql   10k  masked     median of 12 queries    21.52 ms  answers match Python: 12/12
+  mysql   10k  kanon  k2  median of 12 queries    65.44 ms  answers match Python: 12/12
+  mysql   10k  kanon  k5  median of 12 queries    66.84 ms  answers match Python: 12/12
+  mysql   10k  kanon  k10 median of 12 queries    68.30 ms  answers match Python: 12/12
+  mysql   10k  kanon  k25 median of 12 queries    70.51 ms  answers match Python: 12/12
+  mysql   10k  kanon  k50 median of 12 queries    75.24 ms  answers match Python: 12/12
+  mysql   10k  dp         median of 12 queries     5.93 ms  answers match Python: 12/12
+  mysql   40k  raw        median of 12 queries    72.51 ms  answers match Python: 12/12
+  mysql   40k  masked     median of 12 queries    76.24 ms  answers match Python: 12/12
+  mysql   40k  kanon  k2  median of 12 queries   250.19 ms  answers match Python: 12/12
+  mysql   40k  kanon  k5  median of 12 queries   251.22 ms  answers match Python: 12/12
+  mysql   40k  kanon  k10 median of 12 queries   253.21 ms  answers match Python: 12/12
+  mysql   40k  kanon  k25 median of 12 queries   259.05 ms  answers match Python: 12/12
+  mysql   40k  kanon  k50 median of 12 queries   261.48 ms  answers match Python: 12/12
+  mysql   40k  dp         median of 12 queries     5.54 ms  answers match Python: 12/12
+  mysql   full raw        median of 12 queries   125.55 ms  answers match Python: 12/12
+  mysql   full masked     median of 12 queries   136.13 ms  answers match Python: 12/12
+  mysql   full kanon  k2  median of 12 queries   442.89 ms  answers match Python: 12/12
+  mysql   full kanon  k5  median of 12 queries   445.68 ms  answers match Python: 12/12
+  mysql   full kanon  k10 median of 12 queries   449.54 ms  answers match Python: 12/12
+  mysql   full kanon  k25 median of 12 queries   459.76 ms  answers match Python: 12/12
+  mysql   full kanon  k50 median of 12 queries   471.34 ms  answers match Python: 12/12
+  mysql   full dp         median of 12 queries     5.51 ms  answers match Python: 12/12
+Build time
+  build times done for 10k
+  build times done for 40k
+  build times done for full
+Answers matching the Python results: 576 of 576
+Saved results/query_latency.csv, results/build_times.csv, results/benchmark_setup.csv

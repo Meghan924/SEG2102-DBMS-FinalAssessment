@@ -1,0 +1,20 @@
+﻿patients_raw_10k    10000 documents   1.25s
+patients_k2_10k     10000 documents   1.30s
+patients_k5_10k     10000 documents   1.35s
+patients_k10_10k    10000 documents   1.37s
+patients_k25_10k    10000 documents   1.38s
+patients_k50_10k    10000 documents   1.42s
+patients_raw_40k    40000 documents   4.99s
+patients_k2_40k     40000 documents   5.23s
+patients_k5_40k     40000 documents   5.30s
+patients_k10_40k    40000 documents   5.35s
+patients_k25_40k    40000 documents   5.48s
+patients_k50_40k    40000 documents   5.73s
+patients_raw_full   71515 documents   9.15s
+patients_k2_full    71515 documents   9.30s
+patients_k5_full    71515 documents   9.44s
+patients_k10_full   71515 documents   9.42s
+patients_k25_full   71515 documents  10.07s
+patients_k50_full   71515 documents   9.97s
+Validation check, age 'abc' in patients_raw_10k: refused, code 121
+Done: 21 patient collections now in hospital_privacy

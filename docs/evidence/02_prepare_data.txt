@@ -1,0 +1,6 @@
+﻿Encounters in raw file:          101,766
+After one encounter per patient: 71,518
+After keeping Male and Female:   71,515
+Saved data/clean_full.csv: 71,515 patients, 2.81% unique on the six QIs
+Saved data/sample_10k.csv: 10,000 patients, 10.48% unique on the six QIs
+Saved data/sample_40k.csv: 40,000 patients, 4.2% unique on the six QIs

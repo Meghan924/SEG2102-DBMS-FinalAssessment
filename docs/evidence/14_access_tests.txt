@@ -1,0 +1,38 @@
+﻿T01 mongodb clinician       PASS  expected allowed                got allowed
+T02 mongodb clinician       PASS  expected refused 13             got refused 13
+T03 mongodb clinician       PASS  expected refused 13 / refused 13 got refused 13 / refused 13
+T04 mongodb analyst         PASS  expected allowed                got allowed
+T05 mongodb analyst         PASS  expected refused 13             got refused 13
+T06 mongodb analyst         PASS  expected refused 13             got refused 13
+T07 mongodb analyst         PASS  expected refused 13             got refused 13
+T08 mongodb analyst         PASS  expected refused 13             got refused 13
+T09 mongodb analyst         PASS  expected refused 13             got refused 13
+T10 mongodb researcher      PASS  expected allowed                got allowed
+T11 mongodb researcher      PASS  expected refused 13 / refused 13 / refused 13 got refused 13 / refused 13 / refused 13
+T12 mongodb researcher      PASS  expected refused 13             got refused 13
+T13 mongodb admin           PASS  expected allowed                got allowed
+T14 mongodb no login        PASS  expected refused 13             got refused 13
+T15 mongodb clinician       PASS  expected refused 18             got refused 18
+T16 mongodb masking_reader  PASS  expected allowed / refused 13   got allowed / refused 13
+T18 mongodb admin           PASS  expected refused 121            got refused 121
+T01 mysql   clinician       PASS  expected allowed                got allowed
+T02 mysql   clinician       PASS  expected refused 1142           got refused 1142
+T03 mysql   clinician       PASS  expected refused 1142 / refused 1142 got refused 1142 / refused 1142
+T04 mysql   analyst         PASS  expected allowed                got allowed
+T05 mysql   analyst         PASS  expected refused 1142           got refused 1142
+T06 mysql   analyst         PASS  expected refused 1142           got refused 1142
+T07 mysql   analyst         PASS  expected refused 1142           got refused 1142
+T08 mysql   analyst         PASS  expected refused 1142           got refused 1142
+T09 mysql   analyst         PASS  expected refused 1142           got refused 1142
+T10 mysql   researcher      PASS  expected allowed                got allowed
+T11 mysql   researcher      PASS  expected refused 1142 / refused 1142 / refused 1142 got refused 1142 / refused 1142 / refused 1142
+T12 mysql   researcher      PASS  expected refused 1142           got refused 1142
+T13 mysql   admin           PASS  expected allowed                got allowed
+T14 mysql   no login        PASS  expected refused 1045           got refused 1045
+T15 mysql   clinician       PASS  expected refused 1045           got refused 1045
+T16 mysql   masking_reader  PASS  expected allowed / refused 1142 got allowed / refused 1142
+T17 mysql   masking_reader  PASS  expected allowed / refused 1143 / refused 1142 got allowed / refused 1143 / refused 1142
+T18 mysql   admin           PASS  expected refused 3819           got refused 3819
+mongodb: 17 of 17 tests passed
+mysql: 18 of 18 tests passed
+Saved results/access_tests.csv

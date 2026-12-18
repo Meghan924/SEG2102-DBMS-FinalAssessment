@@ -1,0 +1,4 @@
+﻿ 10k: 93 groups x 5 epsilons x 5 seeds = 2325 answers -> results/dp_answers_10k.csv
+ 40k: 93 groups x 5 epsilons x 5 seeds = 2325 answers -> results/dp_answers_40k.csv
+full: 93 groups x 5 epsilons x 5 seeds = 2325 answers -> results/dp_answers_full.csv
+Saved results/dp_summary.csv

@@ -1,0 +1,19 @@
+﻿ 10k masked  expected success  20.65%  exact hit  11.00%  attribute disclosure  17.30%
+ 10k k2      expected success  12.51%  exact hit   0.00%  attribute disclosure  10.10%
+ 10k k5      expected success   6.78%  exact hit   0.00%  attribute disclosure   2.10%
+ 10k k10     expected success   3.97%  exact hit   0.00%  attribute disclosure   0.00%
+ 10k k25     expected success   1.99%  exact hit   0.00%  attribute disclosure   0.00%
+ 10k k50     expected success   1.12%  exact hit   0.00%  attribute disclosure   0.00%
+ 40k masked  expected success  10.10%  exact hit   5.10%  attribute disclosure   8.50%
+ 40k k2      expected success   6.06%  exact hit   0.00%  attribute disclosure   5.10%
+ 40k k5      expected success   3.49%  exact hit   0.00%  attribute disclosure   1.40%
+ 40k k10     expected success   2.35%  exact hit   0.00%  attribute disclosure   0.30%
+ 40k k25     expected success   1.29%  exact hit   0.00%  attribute disclosure   0.00%
+ 40k k50     expected success   0.79%  exact hit   0.00%  attribute disclosure   0.00%
+full masked  expected success   6.10%  exact hit   2.30%  attribute disclosure   4.60%
+full k2      expected success   4.33%  exact hit   0.00%  attribute disclosure   3.00%
+full k5      expected success   2.60%  exact hit   0.00%  attribute disclosure   0.80%
+full k10     expected success   1.75%  exact hit   0.00%  attribute disclosure   0.10%
+full k25     expected success   1.02%  exact hit   0.00%  attribute disclosure   0.00%
+full k50     expected success   0.66%  exact hit   0.00%  attribute disclosure   0.00%
+Saved results/linkage_attack.csv

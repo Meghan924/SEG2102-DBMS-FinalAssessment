@@ -1,0 +1,16 @@
+﻿ 10k  k=2   classes= 1238  smallest=  2  info_loss=0.0144  time=0.51s
+ 10k  k=5   classes=  659  smallest=  5  info_loss=0.0449  time=0.49s
+ 10k  k=10  classes=  397  smallest= 10  info_loss=0.0795  time=0.24s
+ 10k  k=25  classes=  196  smallest= 25  info_loss=0.1599  time=0.17s
+ 10k  k=50  classes=  112  smallest= 50  info_loss=0.2135  time=0.12s
+ 40k  k=2   classes= 2540  smallest=  2  info_loss=0.0125  time=1.35s
+ 40k  k=5   classes= 1473  smallest=  5  info_loss=0.0305  time=1.04s
+ 40k  k=10  classes=  967  smallest= 10  info_loss=0.0472  time=0.89s
+ 40k  k=25  classes=  524  smallest= 25  info_loss=0.0847  time=0.43s
+ 40k  k=50  classes=  318  smallest= 50  info_loss=0.1480  time=0.63s
+full  k=2   classes= 3384  smallest=  2  info_loss=0.0086  time=1.91s
+full  k=5   classes= 2000  smallest=  5  info_loss=0.0276  time=1.32s
+full  k=10  classes= 1357  smallest= 10  info_loss=0.0424  time=0.88s
+full  k=25  classes=  744  smallest= 25  info_loss=0.0761  time=1.12s
+full  k=50  classes=  470  smallest= 50  info_loss=0.1059  time=0.80s
+Saved 15 files to data/kanon/ and results/kanon_summary.csv
