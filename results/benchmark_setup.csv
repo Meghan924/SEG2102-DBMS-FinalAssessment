@@ -1,0 +1,15 @@
+item,value
+run date,2026-12-18
+operating system,Windows-11-10.0.26300-SP0
+processor,13th Gen Intel(R) Core(TM) i5-1335U
+logical cores,12
+memory (GB),15.6
+python,3.12.3
+pandas,3.1.2
+pymongo,4.20.2
+mysql-connector-python,26.10.0
+MongoDB server,9.0.8
+MySQL server,26.10.0
+extra indexes,none (MongoDB _id and MySQL primary key only)
+latency,"1 warm-up run, then 5 timed runs; median"
+build,3 repeats into bench_ copies; median
