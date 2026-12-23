@@ -9,9 +9,9 @@ the chosen setting.
     privacy_utility_tradeoff.png  Fig. 5 (O1+O2)   results/linkage_attack.csv, results/utility_query_errors.csv
     performance.png               Fig. 6 (O3)      results/query_latency.csv, results/build_times.csv
 
-Sizes are drawn for print: full page width 7.16 in, one column 3.5 in, 8 pt text, 300 dpi. Data sizes use one blue
-from light to dark plus a marker shape each; approaches use the Fig. 1 colours (blue raw, grey masked, aqua
-k-anonymity, orange DP), checked for colour-blind readers. Every line also has a text label.
+Every chart is drawn for one report column: 3.5 in wide, text about 8 pt, 300 dpi. Data sizes use one blue from light
+to dark plus a marker shape each; approaches use the Fig. 2 colours (blue raw, grey masked, aqua k-anonymity,
+orange DP), checked for colour-blind readers. One legend above the panels names the lines.
 
 Run from the repo root:
     .venv\\Scripts\\python.exe experiments\\charts.py
@@ -44,7 +44,7 @@ APPROACH_STYLE = {"raw": {"color": "#257de0", "marker": "o", "linestyle": "-"},
                   "dp": {"color": "#f47230", "marker": "^", "linestyle": "-"}}
 APPROACH_NAME = {"raw": "raw", "masked": "masked", "kanon": f"k = {CHOSEN_K}", "dp": f"DP, ε = {CHOSEN_EPSILON:g}"}
 TEXT, MUTED, BAND = "#191919", "#666666", "#f0f0f0"
-FULL_WIDTH, COLUMN = 7.16, 3.5
+COLUMN = 3.5             # width of one report column in inches
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
@@ -57,24 +57,12 @@ plt.rcParams.update({
 
 
 # ------------------------------------------------------------------ helpers
-def label_lines(ax, items, dx=6, dy=0, min_gap_pt=9):
-    """Direct labels beside line points, nudged apart so they never overlap.
-
-    items: list of (x, y, text). Labels sit dx points to the right of (x, y); if two are closer than min_gap_pt
-    vertically, the upper one moves up; dy lifts every label (points). Call after the axis limits are final.
-    """
-    fig = ax.figure
-    fig.canvas.draw()                                   # runs the layout so the positions are final
-    to_pixels = ax.transData.transform
-    order = sorted(items, key=lambda it: to_pixels((it[0], it[1]))[1])
-    gap = min_gap_pt * fig.dpi / 72
-    placed = []
-    for x, y, text in order:
-        py = to_pixels((x, y))[1]
-        target = max(py, placed[-1] + gap) if placed else py
-        placed.append(target)
-        ax.annotate(text, xy=(x, y), xytext=(dx, dy + (target - py) * 72 / fig.dpi), textcoords="offset points",
-                    va="center", ha="left", fontsize=7.5, color=TEXT, annotation_clip=False)
+def title_and_legend(fig, ax, title):
+    """Figure title with one legend under it, above all panels, using the lines drawn in ax."""
+    handles, labels = ax.get_legend_handles_labels()
+    # The title is part of the legend, so the two can never overlap
+    fig.legend(handles, labels, title=title, title_fontsize=8.5, loc="outside upper center", ncols=len(labels),
+               frameon=False, columnspacing=1.2, handlelength=1.8, handletextpad=0.5).get_title().set_ha("center")
 
 
 def chosen_band(ax, x, text):
@@ -116,13 +104,13 @@ def query_error():
 # ------------------------------------------------------------------ Fig. 3: linkage risk (O1)
 def fig_linkage(link):
     ticks = ["masked", "2", "5", "10", "25", "50"]
-    fig, axes = plt.subplots(1, 2, figsize=(FULL_WIDTH, 2.5), layout="constrained")
+    fig, axes = plt.subplots(2, 1, figsize=(COLUMN, 4.3), layout="constrained")
     panels = [("expected_success_pct", "(a) Expected linkage success"),
               ("attribute_disclosure_pct", "(b) Attribute disclosure (readmission)")]
     for ax, (column, title) in zip(axes, panels):
         for size in SIZES:
             part = link[link["size"] == size]
-            ax.plot(part["order"], part[column], **SIZE_STYLE[size], label=f"{SIZE_NAME[size]} patients")
+            ax.plot(part["order"], part[column], **SIZE_STYLE[size], label=SIZE_NAME[size])
         ax.set_xticks(range(len(ticks)), ticks)
         ax.set_xlim(-0.4, len(ticks) - 0.4)
         ax.set_ylim(0, link[column].max() * 1.12)
@@ -130,9 +118,7 @@ def fig_linkage(link):
         ax.set_ylabel("Targets (%)")
         ax.set_title(title, loc="left")
         chosen_band(ax, ticks.index(str(CHOSEN_K)), "chosen k")
-        first = link[link["order"] == 0]
-        label_lines(ax, [(0, row[column], SIZE_NAME[row["size"]]) for _, row in first.iterrows()], dy=5)
-    fig.suptitle("Linkage attack on 1,000 targets: risk by release and data size")
+    title_and_legend(fig, axes[0], "Linkage attack on 1,000 targets, by data size (patients)")
     save(fig, "linkage_risk.png")
 
 
@@ -140,11 +126,11 @@ def fig_linkage(link):
 def fig_error(kanon, dp):
     k_values = sorted(kanon["k"].unique())
     eps_values = sorted(dp["epsilon"].unique())
-    fig, axes = plt.subplots(1, 2, figsize=(FULL_WIDTH, 2.6), layout="constrained", sharey=True)
+    fig, axes = plt.subplots(2, 1, figsize=(COLUMN, 4.3), layout="constrained", sharey=True)
     a, b = axes
     for size in SIZES:
         part = kanon[kanon["size"] == size].sort_values("k")
-        a.plot(range(len(part)), part["weighted_rel_error"], **SIZE_STYLE[size], label=f"{SIZE_NAME[size]} patients")
+        a.plot(range(len(part)), part["weighted_rel_error"], **SIZE_STYLE[size], label=SIZE_NAME[size])
         part = dp[dp["size"] == size].sort_values("epsilon")
         b.fill_between(range(len(part)), part["min"], part["max"], color=SIZE_STYLE[size]["color"], alpha=0.18,
                        linewidth=0)
@@ -153,7 +139,8 @@ def fig_error(kanon, dp):
     b.set_xticks(range(len(eps_values)), [f"{e:g}" for e in eps_values])
     a.set_xlabel("k (k-anonymity)")
     b.set_xlabel("ε (total privacy budget for the 12 queries)")
-    a.set_ylabel("Weighted relative error (%), log scale")
+    for ax in axes:
+        ax.set_ylabel("Weighted error (%), log scale")
     a.set_title("(a) k-anonymity: larger k, more error", loc="left")
     b.set_title("(b) Differential privacy: smaller ε, more error", loc="left")
     a.set_yscale("log")
@@ -165,11 +152,7 @@ def fig_error(kanon, dp):
         ax.set_xlim(-0.4, n - 0.4)
     chosen_band(a, k_values.index(CHOSEN_K), "chosen k")
     chosen_band(b, eps_values.index(CHOSEN_EPSILON), "chosen ε")
-    last_k = kanon[kanon["k"] == k_values[-1]]
-    label_lines(a, [(len(k_values) - 1, r["weighted_rel_error"], SIZE_NAME[r["size"]]) for _, r in last_k.iterrows()])
-    first_eps = dp[dp["epsilon"] == eps_values[0]]
-    label_lines(b, [(0, r["mean"], SIZE_NAME[r["size"]]) for _, r in first_eps.iterrows()], dx=8, dy=6)
-    fig.suptitle("Error of the 12 analysis queries against the raw answers (DP: mean and range over 5 seeds)")
+    title_and_legend(fig, a, "Error of the 12 queries, by data size (patients)\n(DP: mean and range over 5 seeds)")
     save(fig, "query_error.png")
 
 
@@ -210,25 +193,24 @@ def fig_performance():
     build = pd.read_csv(RESULTS / "build_times.csv")
     load = build[(build["approach"] == "raw") & (build["step"] == "load")]
 
-    fig, axes = plt.subplots(1, 3, figsize=(FULL_WIDTH, 2.6), layout="constrained",
-                             gridspec_kw={"width_ratios": [1, 1, 0.9]})
+    # Panels (a) and (b) side by side on the same y axis, (c) below them
+    fig, panel = plt.subplot_mosaic([["a", "b"], ["c", "c"]], figsize=(COLUMN, 4.3), layout="constrained")
     top = median["median_ms"].max() * 1.12
-    for ax, dbms, title in ((axes[0], "mongodb", "(a) MongoDB query latency"),
-                            (axes[1], "mysql", "(b) MySQL query latency")):
-        ends = []
+    for ax, dbms, title in ((panel["a"], "mongodb", "(a) MongoDB latency"),
+                            (panel["b"], "mysql", "(b) MySQL latency")):
         for approach in ["raw", "masked", "kanon", "dp"]:
             part = median[(median["dbms"] == dbms) & (median["approach"] == approach)].set_index("size").loc[SIZES]
-            ax.plot(range(len(SIZES)), part["median_ms"], **APPROACH_STYLE[approach])
-            ends.append((len(SIZES) - 1, part["median_ms"].iloc[-1], APPROACH_NAME[approach]))
-        ax.set_xticks(range(len(SIZES)), [SIZE_NAME[s] for s in SIZES])
-        ax.set_xlim(-0.3, len(SIZES) - 0.3)
+            ax.plot(range(len(SIZES)), part["median_ms"], **APPROACH_STYLE[approach], label=APPROACH_NAME[approach])
+        ax.set_xticks(range(len(SIZES)), [SIZE_NAME[s] for s in SIZES], fontsize=7)
+        ax.set_xlim(-0.3, len(SIZES) - 0.7)
         ax.set_ylim(0, top)
         ax.set_xlabel("Patients")
-        ax.set_ylabel("Median query time (ms)")
         ax.set_title(title, loc="left")
-        label_lines(ax, ends)
+    panel["a"].set_ylabel("Median query time (ms)")
+    panel["b"].tick_params(labelleft=False)             # same scale as panel (a)
+    title_and_legend(fig, panel["a"], "Query latency (median of the 12 queries)\nand load time in both databases")
 
-    ax = axes[2]
+    ax = panel["c"]
     width = 0.38
     for i, (dbms, name, face, hatch) in enumerate((("mongodb", "MongoDB", "#4d4d4d", ""),
                                                    ("mysql", "MySQL", "#bdbdbd", "///"))):
@@ -236,15 +218,14 @@ def fig_performance():
         xs = [j + (i - 0.5) * width for j in range(len(SIZES))]
         bars = ax.bar(xs, part["median_s"], width=width - 0.04, color=face, hatch=hatch, edgecolor="white",
                       linewidth=0.5, label=name)
-        ax.bar_label(bars, labels=[f"{v:.1f}" for v in part["median_s"]], padding=1.5, fontsize=6.5, color=TEXT)
+        ax.bar_label(bars, labels=[f"{v:.1f}" for v in part["median_s"]], padding=1.5, fontsize=7, color=TEXT)
     ax.set_xticks(range(len(SIZES)), [SIZE_NAME[s] for s in SIZES])
     ax.set_ylim(0, load["median_s"].max() * 1.15)
     ax.set_xlabel("Patients")
-    ax.set_ylabel("Load time, raw data (s)")
-    ax.set_title("(c) Load time", loc="left")
+    ax.set_ylabel("Load time (s)")
+    ax.set_title("(c) Load time of the raw data", loc="left")
     ax.legend(loc="upper left", frameon=False)
     ax.grid(axis="x", visible=False)
-    fig.suptitle("Query latency (median of the 12 queries, own role login) and load time, MongoDB and MySQL")
     save(fig, "performance.png")
 
 
