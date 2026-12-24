@@ -128,7 +128,7 @@ Notes on the definitions:
 | Raw data | Clinician, admin | Directly on the raw collection. These are the true answers. |
 | Masking only | No role (comparison) | Directly on the masked view. QIs are unchanged, so answers equal the raw answers. |
 | k-anonymity (Mondrian) | Analyst | On the k-anonymous collection. A generalised value (for example age `[40-60)`) is spread evenly across the original groups it covers. |
-| Differential privacy (Laplace) | External researcher | Only through the DP aggregate service. Counts get Laplace noise; rates are noisy count / noisy count; means are noisy clipped sum / noisy count. |
+| Differential privacy (Laplace) | External researcher | Only from the stored DP answers, computed in advance by `privacy/dp_service.py`. Counts get Laplace noise; rates are noisy count / noisy count; means are noisy clipped sum / noisy count. |
 | Tiered views (proposed) | All three roles | Each role uses its tier: clinician raw data, analyst k-anonymous data, researcher DP answers. |
 
 ## 4. Measuring error

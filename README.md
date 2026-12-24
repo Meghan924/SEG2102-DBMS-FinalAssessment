@@ -40,7 +40,9 @@ only (counts, percentages, errors, timings).
 ## What you need
 
 - Windows 10 or 11, PowerShell
-- Python 3.12
+- Git
+- Python 3.12 (`python --version` should print `Python 3.12.x`)
+- VS Code with the Python and Jupyter extensions, to run the notebook in step 2
 - MongoDB Community Server 9.0, running as a Windows service on `localhost:27017`
 - MySQL Server 26.10, running on `localhost:3306`, with an account that can create databases and users (for example `root`)
 - About 2 GB of free disk space
@@ -65,12 +67,20 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+If `python --version` shows another version, use `py -3.12 -m venv .venv` for the first line. The environment does not
+need to be activated, because every command below calls `.venv\Scripts\python.exe` directly.
+
 **3. Download the dataset**
 
 Download "Diabetes 130-US Hospitals for Years 1999-2008" from the UCI Machine Learning Repository:
 https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008
 
-Unzip it and put `diabetic_data.csv` and `IDS_mapping.csv` in the `data/` folder.
+Unzip it and put `diabetic_data.csv` and `IDS_mapping.csv` directly in the `data/` folder, not in a subfolder. This
+should print `True` twice:
+
+```powershell
+Test-Path data\diabetic_data.csv, data\IDS_mapping.csv
+```
 
 **4. Create the `.env` file with the database logins**
 
@@ -82,6 +92,10 @@ notepad .env
 Fill in a password for every login. `MYSQL_USER` and `MYSQL_PASSWORD` are your existing MySQL account (for example
 `root`). The other logins do not exist yet: the scripts create them with the passwords you write here. If your MySQL
 does not use port 3306, change `MYSQL_PORT`. `.env` is ignored by git, so the passwords never reach the repository.
+
+Leave the user names as they are. For the new passwords use letters and digits only, because a space, a quote or a
+`#` can be misread in a `.env` file. If your MySQL server has a password policy, the three role passwords and the admin
+password must also meet it; in that case add a symbol such as `!` or `_`.
 
 **5. Create the MongoDB admin user (authentication still off)**
 
@@ -95,7 +109,8 @@ project uses. The name and password come from `MONGO_ADMIN_USER` and `MONGO_ADMI
 Expected output: `Created user hp_admin in database admin with roles [{'role': 'dbOwner', 'db': 'hospital_privacy'}]`
 (with your admin name). The user is stored in MongoDB's `admin` database but only has `dbOwner` on `hospital_privacy`:
 it can load data and create views, roles and users there, and nothing on any other database. The password is never
-printed. If the user already exists, the script prints `User hp_admin already exists, nothing changed`.
+printed. If the user already exists and authentication is still off, the script prints
+`User hp_admin already exists, nothing changed`.
 
 This step has to come before step 6. Once authentication is on, no one can create the first user without logging in.
 
@@ -175,7 +190,21 @@ MongoDB as the admin user, so it only works after step 5. It also creates the My
 
 Run the steps in this order, from the repository folder. Each script prints a summary of what it did and saves its
 results. Every random step uses a fixed seed, so the same results come out on every run (only the timings change
-from machine to machine).
+from machine to machine). Step 10 takes about 20 minutes and step 6 about 5 minutes, because it loads 19 MySQL tables.
+The other steps take from a few seconds to about three minutes.
+
+**Running it again.** The setup is done only once. On a computer where it is already finished, skip setup steps 1 to 6,
+run setup step 7 to check the logins, and start from step 1 below. Do not repeat setup steps 5 and 6: with authentication
+on, `create_admin.py` stops with `Command createUser requires authentication`, and step 6 would replace the backup of
+`mongod.cfg`.
+
+**The result files are overwritten.** The steps write to the same files in `results/` that are in this repository. The
+privacy and accuracy numbers come out the same, but the timings are replaced by the ones from your computer. To
+put back the files behind the report, run:
+
+```powershell
+git restore results
+```
 
 **Step 1. Clean the data and draw the samples**
 
@@ -307,6 +336,13 @@ From `results/table_tiered_summary.csv`, `results/access_tests.csv`, `results/qu
 - Access control: all 18 tests passed in MongoDB (17 of 17; T17 is MySQL only) and in MySQL (18 of 18).
 - All 576 benchmark answer sets returned by the databases matched the Python results.
 - Loading the full raw data took 9.1 s in MongoDB and 21.2 s in MySQL.
+
+Two sets of numbers in the report are worked out from these files and not stored on their own:
+
+- The exact linkage success of the masked view over all patients (20.17%, 9.66% and 6.98%) is `classes` divided by
+  `rows` in `results/uniqueness_by_size.csv`. Each group of identical patients adds up to one correct guess.
+- The build time of a release or of the whole tiered design is the sum of its `median_s` rows in
+  `results/build_times.csv`: computing the release in Python, then loading it.
 
 ![Linkage risk](results/charts/linkage_risk.png)
 ![Query error](results/charts/query_error.png)
