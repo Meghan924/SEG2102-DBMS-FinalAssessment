@@ -1,9 +1,9 @@
-"""Differential privacy answers to Q1-Q12 with the Laplace mechanism (Phase 4, Member C).
+"""Differential privacy answers to Q1-Q12 with the Laplace mechanism (Member C).
 
-The admin runs this once (decision 16 Dec, docs/access_matrix.md section 4). The researcher only ever sees
+The admin runs this once (docs/access_matrix.md section 4). The researcher only ever sees
 the noisy answers, never patient rows.
 
-Privacy budget (decision 16 Dec): epsilon is the TOTAL for the whole release of 12 answers.
+Privacy budget: epsilon is the TOTAL for the whole release of 12 answers.
     each query gets          epsilon / 12
     count query              n + Laplace(1 / share)
     rate query (Q1,2,5,9,11) noisy num / noisy n, each half of the share; num and n both change by at most 1

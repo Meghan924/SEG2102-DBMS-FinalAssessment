@@ -1,4 +1,4 @@
-"""Shared MongoDB connections (Phase 3, Member B).
+"""Shared MongoDB connections (Member B).
 
 All logins come from .env through python-dotenv; nothing secret is written in code.
 .env names used:

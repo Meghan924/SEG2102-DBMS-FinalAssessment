@@ -1,8 +1,8 @@
-"""Report tables, built from the committed results files (Phase 4, Member C).
+"""Report tables, built from the committed results files (Member C).
 
 Each CSV is laid out like the table in the report, with numbers rounded the way the report shows them, so they can
 be copied into Word (open in Excel, copy, paste). Nothing is typed in by hand: test wording comes from the test plan
-in docs/access_matrix.md, every number from results/. The only fixed values are the chosen setting (decision 18 Dec).
+in docs/access_matrix.md, every number from results/. The only fixed values are the chosen setting.
 
     table_access_tests.csv     Table A (O3)  docs/access_matrix.md section 5, results/access_tests.csv
     table_tiered_summary.csv   Table B       results/linkage_attack.csv, utility_query_errors.csv, query_latency.csv
@@ -12,14 +12,15 @@ Run from the repo root:
 """
 
 import re
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
-CHOSEN_K = 10            # analyst tier (decision 18 Dec)
-CHOSEN_EPSILON = 1.0     # researcher tier, total for the 12 queries (decision 18 Dec)
+CHOSEN_K = 10            # analyst tier
+CHOSEN_EPSILON = 1.0     # researcher tier, total for the 12 queries
 MAIN, SMALL = "full", "10k"   # full size shown first, the 10,000-patient sample in brackets
 
 
@@ -116,6 +117,7 @@ def tiered_table():
 
 
 def main():
+    sys.stdout.reconfigure(errors="replace")   # if output goes to a file that cannot store ε, write ? instead of stopping
     a = access_table()
     a.to_csv(RESULTS / "table_access_tests.csv", index=False, encoding="utf-8-sig")   # utf-8-sig: Excel shows ε
     b = tiered_table()

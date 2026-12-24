@@ -30,7 +30,7 @@ baseline. Each approach is measured for re-identification risk (linkage attack),
 | `mongodb/` | MongoDB admin user, data loader with `$jsonSchema` validation, masked views, roles and users |
 | `mysql/` | MySQL baseline: admin user, loader with CHECK constraints, masked views, roles and users |
 | `notebooks/` | data exploration and the uniqueness check |
-| `docs/` | access matrix (roles and the 18 access tests), the 12 analysis queries, data notes |
+| `docs/` | access matrix (roles and the 18 access tests), the 12 analysis queries, data notes, run screenshots in `docs/evidence/` |
 | `results/` | every result as CSV, and the charts in `results/charts/` |
 | `data/` | the dataset goes here (not in the repository, see step 3) |
 
@@ -54,7 +54,7 @@ All commands are run in PowerShell from the repository folder.
 **1. Get the code**
 
 ```powershell
-git clone <repository URL>
+git clone https://github.com/Meghan924/SEG2102-DBMS-FinalAssessment.git
 cd SEG2102-DBMS-FinalAssessment
 ```
 
@@ -80,8 +80,8 @@ notepad .env
 ```
 
 Fill in a password for every login. `MYSQL_USER` and `MYSQL_PASSWORD` are your existing MySQL account (for example
-`root`). The other logins do not exist yet: the scripts create them with the passwords you write here. `.env` is
-ignored by git, so the passwords never reach the repository.
+`root`). The other logins do not exist yet: the scripts create them with the passwords you write here. If your MySQL
+does not use port 3306, change `MYSQL_PORT`. `.env` is ignored by git, so the passwords never reach the repository.
 
 **5. Create the MongoDB admin user (authentication still off)**
 
@@ -289,8 +289,8 @@ Draws the four result charts from the CSV files and builds the two report tables
 | `results/utility_query_errors.csv`, `charts/query_error.png` | query error per k and per epsilon | Fig. 4 |
 | `charts/privacy_utility_tradeoff.png` | risk against error for each k | Fig. 6 |
 | `results/query_latency.csv`, `results/build_times.csv`, `charts/performance.png` | query time and load time | Fig. 5 |
-| `results/table_access_tests.csv` | the 18 access tests in both databases | Table A |
-| `results/table_tiered_summary.csv` | each role's release at k = 10 and epsilon = 1 | Table B |
+| `results/table_access_tests.csv` | the 18 access tests in both databases (printed as Table A) | Table XI |
+| `results/table_tiered_summary.csv` | each role's release at k = 10 and epsilon = 1 (printed as Table B) | Table XII |
 
 ### Main results (full data set, 71,515 patients; 10,000-patient sample in brackets)
 
@@ -318,7 +318,12 @@ From `results/table_tiered_summary.csv`, `results/access_tests.csv`, `results/qu
 Every step above was run on 18 December 2026 from commit `0229e16`, following this README in the VS Code terminal
 (Windows PowerShell). The screenshots in `docs/evidence/` show each command and its full output; the prompt shows the
 date and time of every command. Next to each screenshot is a text copy of the same output (`.txt`), saved by the
-command itself. The results in `results/` are the ones this run produced.
+command itself. The CSV files in `results/` are the ones this run produced.
+
+Changes since that run: on 23 and 24 December the four result charts were redrawn from the same CSV files to fit one
+report column, comments and documents were corrected, an optional `MYSQL_PORT` setting was added, and `tables.py` no
+longer stops when its output is sent to a file that cannot store the letter ε. The methods and the CSV results did
+not change.
 
 | Step | Script | Screenshot | Output text | Results it produced |
 |---|---|---|---|---|

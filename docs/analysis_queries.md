@@ -1,6 +1,6 @@
 # Quasi-identifiers and analysis queries
 
-Phase 1, Member C. This file fixes two things before any privacy method is built:
+Member C. This file fixes two things before any privacy method is built:
 
 1. Which columns count as quasi-identifiers (QIs).
 2. The fixed set of analysis queries that every approach must answer, and how their error is measured.
@@ -126,10 +126,10 @@ Notes on the definitions:
 | Approach | Who uses it | How the queries are answered |
 |---|---|---|
 | Raw data | Clinician, admin | Directly on the raw collection. These are the true answers. |
-| Masking only | Analyst | Directly on the masked view. QIs are unchanged, so answers equal the raw answers. |
-| k-anonymity (Mondrian) | Analyst | On the k-anonymous view. A generalised value (for example age `[40-60)`) is spread evenly across the original groups it covers. |
+| Masking only | No role (comparison) | Directly on the masked view. QIs are unchanged, so answers equal the raw answers. |
+| k-anonymity (Mondrian) | Analyst | On the k-anonymous collection. A generalised value (for example age `[40-60)`) is spread evenly across the original groups it covers. |
 | Differential privacy (Laplace) | External researcher | Only through the DP aggregate service. Counts get Laplace noise; rates are noisy count / noisy count; means are noisy clipped sum / noisy count. |
-| Tiered views (proposed) | All three roles | Each role uses its tier: clinician raw, analyst k-anonymous view, researcher DP service. |
+| Tiered views (proposed) | All three roles | Each role uses its tier: clinician raw data, analyst k-anonymous data, researcher DP answers. |
 
 ## 4. Measuring error
 
@@ -139,9 +139,15 @@ For each query and each group:
 relative error = |approximate answer - true answer| / |true answer|
 ```
 
-The error for one query is the mean relative error over its groups. If a true answer is 0
-(for example, Q5 admission type 7 has no 30-day readmissions), that group is left out of the mean
-and reported on its own with its absolute error.
+The error for one query is reported in two ways:
+
+- Weighted relative error (main measure in the report): the average over the query's groups, with each group
+  weighted by its number of patients.
+- Plain mean relative error: every group counts the same.
+
+The plain mean was our first plan. We added the weighted error after the first results, because groups with only
+one or a few patients controlled the plain mean. If a true answer is 0 (for example, Q5 admission type 7 has no
+30-day readmissions), that group is left out of both averages and reported on its own with its absolute error.
 
 Settings used in the experiments:
 

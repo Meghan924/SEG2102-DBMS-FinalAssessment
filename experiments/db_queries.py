@@ -1,9 +1,9 @@
-"""Q1-Q12 written as MongoDB pipelines and MySQL SELECTs (Phase 4, Member C).
+"""Q1-Q12 written as MongoDB pipelines and MySQL SELECTs (Member C).
 
 Built from the query definitions in privacy/queries.py, so both databases answer exactly the same questions:
     raw / masked   group the rows and add up n (patients) and num (outcome count or clipped sum)
     k-anonymous    unwind the QI arrays the query groups by; each row counts 1 / (size of its sets),
-                   the even spreading decided on 16 Dec
+                   the even spreading
     dp             read the stored noisy answers from dp_answers
 Every function returns {group label: answer}, with labels written like privacy/queries.group_label
 (for example "AfricanAmerican, Female", "1", "all"). The benchmark compares them with the Python results.

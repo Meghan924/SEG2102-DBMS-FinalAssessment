@@ -1,4 +1,4 @@
-"""Load the cleaned data and the k-anonymous releases into MongoDB, with validation rules (Phase 3, Member B).
+"""Load the cleaned data and the k-anonymous releases into MongoDB, with validation rules (Member B).
 
 Creates in the database hospital_privacy (names from docs/access_matrix.md):
     patients_raw_{size}      cleaned data, all 49 columns             (3 collections)

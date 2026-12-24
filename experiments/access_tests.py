@@ -1,4 +1,4 @@
-"""Access-control tests T01-T18 in MongoDB and MySQL (Phase 3, Member B).
+"""Access-control tests T01-T18 in MongoDB and MySQL (Member B).
 
 Each test logs in as one user and tries one action; it passes when the result is what docs/access_matrix.md
 says: the action works, or the database refuses it with the expected code.

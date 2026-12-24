@@ -1,4 +1,4 @@
-"""Masked views, custom roles and read-only users in MongoDB (Phase 3, Member B).
+"""Masked views, custom roles and read-only users in MongoDB (Member B).
 
 Builds what docs/access_matrix.md describes, logged in as the admin user:
     views  patients_masked_{size}   raw data without encounter_id and patient_nbr ("masking only" approach;

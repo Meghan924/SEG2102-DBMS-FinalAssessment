@@ -1,4 +1,4 @@
-"""Load the same data into MySQL as into MongoDB, with the same validation rules (Phase 3, Member B, MySQL baseline).
+"""Load the same data into MySQL as into MongoDB, with the same validation rules (Member B, MySQL baseline).
 
 Creates in hospital_privacy (same names as the MongoDB collections):
     patients_raw_{size}      cleaned data, all 49 columns                    (3 tables)

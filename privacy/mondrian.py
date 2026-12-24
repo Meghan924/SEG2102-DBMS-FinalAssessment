@@ -1,4 +1,4 @@
-"""k-anonymity with the Mondrian algorithm (Phase 4, Member C).
+"""k-anonymity with the Mondrian algorithm (Member C).
 
 Strict multidimensional Mondrian (LeFevre, DeWitt and Ramakrishnan, ICDE 2006):
   1. Start with all patients in one group.

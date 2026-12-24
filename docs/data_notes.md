@@ -10,7 +10,7 @@ Direct identifiers (removed in every released view):
 - encounter_id
 - patient_nbr
 
-Quasi-identifiers (all six confirmed by the Phase 1 uniqueness check, see docs/analysis_queries.md):
+Quasi-identifiers (all six confirmed by the uniqueness check, see docs/analysis_queries.md):
 - age (already in 10-year bands)
 - race (about 2% missing, treat as "Unknown")
 - gender
@@ -32,7 +32,7 @@ Sensitive attributes:
 - Drop the 3 rows where gender is "Unknown/Invalid" (keep only Male and Female): 71,518 patients become 71,515. This is the cleaned set used in every experiment.
 - Treat missing race and payer_code as "Unknown".
 
-## Notes for Phase 1
+## Notes on the values
 
 - Some admission_source_id values appear only once or twice. These rare values are the main re-identification risk.
 - The age distribution is skewed towards older patients; [0-10) has only 161 encounters.

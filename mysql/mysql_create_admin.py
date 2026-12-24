@@ -1,4 +1,4 @@
-"""Create the MySQL admin user, once, logged in as root (Phase 3, Member B, MySQL baseline).
+"""Create the MySQL admin user, once, logged in as root (Member B, MySQL baseline).
 
 The admin gets every privilege on hospital_privacy only, plus the server-wide privileges MySQL needs
 for managing users and roles (CREATE USER, CREATE ROLE, DROP ROLE, ROLE_ADMIN). MySQL cannot limit

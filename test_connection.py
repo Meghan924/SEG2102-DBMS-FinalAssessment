@@ -1,3 +1,5 @@
+"""Check that both databases can be reached with the logins in .env (setup step 7 in the README)."""
+
 import os
 from dotenv import load_dotenv
 from pymongo import MongoClient
@@ -14,6 +16,7 @@ print("MongoDB version:", mongo.server_info()["version"])
 # MySQL
 conn = mysql.connector.connect(
     host=os.getenv("MYSQL_HOST"),
+    port=int(os.getenv("MYSQL_PORT") or 3306),
     user=os.getenv("MYSQL_USER"),
     password=os.getenv("MYSQL_PASSWORD"),
 )

@@ -1,6 +1,6 @@
-"""Load the differential privacy answers into MongoDB's dp_answers collection (Phase 4).
+"""Load the differential privacy answers into MongoDB's dp_answers collection.
 
-Run as the admin after privacy/dp_service.py (decision 16 Dec: the admin pre-computes the answers).
+Run as the admin after privacy/dp_service.py (the admin pre-computes the answers).
 dp_answers holds only noisy aggregate answers, no patient rows; it is the only collection the
 researcher role can read. A $jsonSchema validator keeps it to that shape.
 

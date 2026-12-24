@@ -1,6 +1,6 @@
 # Roles and access matrix
 
-Phase 1, Member B. This file fixes who can read what before any database object is built, and lists the
+Member B. This file fixes who can read what before any database object is built, and lists the
 tests that prove it. The same four roles exist in MongoDB (the proposed tiered design) and in the MySQL
 baseline, so the two DBMSs can be compared on the same rules.
 
@@ -55,7 +55,7 @@ How each DBMS enforces it:
 - MongoDB: authentication switched on; one custom role per user role, created with `createRole`. Each role lists
   the `find` action on its own collections only. `find` also allows `aggregate`, so a pipeline that reaches another
   collection through `$lookup` or `$unionWith` needs `find` on that collection too. admin uses the built-in
-  `dbOwner` role on `hospital_privacy` and `userAdmin` for users.
+  `dbOwner` role on `hospital_privacy`, which also covers creating the roles and users in that database.
 - MySQL: one role per user role (`CREATE ROLE`), granted `SELECT` on its own tables or views only. The masked view uses
   SQL SECURITY DEFINER, so a reader needs `SELECT` on the view but not on the raw table.
 
@@ -74,7 +74,7 @@ Each test logs in as one user and tries one action. A test passes when the resul
 the read works, or the database refuses it. Refusals are checked by error code: MongoDB `Unauthorized` (code 13),
 MySQL 1142 (table access denied) or 1143 (column access denied). A row or document that breaks a validation rule (T18) is refused
 with MongoDB code 121 (DocumentValidationFailure) or MySQL 3819 (check constraint violated). A failed login (T15) is checked by its own code:
-MongoDB `AuthenticationFailed` (code 18), MySQL 1045 (access denied for user). Every test runs in both DBMSs; results go to
+MongoDB `AuthenticationFailed` (code 18), MySQL 1045 (access denied for user). Every test except T17 (MySQL only) runs in both DBMSs; results go to
 `results/access_tests.csv` (role, test, DBMS, expected, actual, pass).
 
 | ID | User | Action | Expected |

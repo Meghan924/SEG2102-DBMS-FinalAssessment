@@ -1,9 +1,9 @@
-"""Utility tests: how close each approach's answers to Q1-Q12 are to the true answers (Phase 4, Member C).
+"""Utility tests: how close each approach's answers to Q1-Q12 are to the true answers (Member C).
 
 True answers come from the raw cleaned data (privacy/queries.py). Approaches compared, at 10k, 40k and full size:
     masked   the masked view (identifiers removed, everything else unchanged)
     kanon    the Mondrian releases, k = 2, 5, 10, 25, 50. A generalised value is spread evenly over the values
-             in its set (decision 16 Dec): a row with age [70-80)|[80-90) counts 1/2 in each band; with two
+             in its set: a row with age [70-80)|[80-90) counts 1/2 in each band; with two
              grouping QIs (Q4) the weight is 1/(size of set 1 x size of set 2) per combination
     dp       the noisy answers in results/dp_answers_{size}.csv, epsilon 0.1-5, seeds 0-4
 The tiered design answers each role from its own tier (clinician raw, analyst kanon, researcher dp), so its
@@ -11,7 +11,7 @@ utility is read from these rows for the chosen k and epsilon.
 
 Error (docs/analysis_queries.md section 4): relative error |approx - true| / |true| per group, averaged over
 the query's groups (mean_rel_error). A second measure, weighted_rel_error, averages the relative errors with each group
-weighted by its number of patients, so a few tiny groups do not dominate (decision 16 Dec). For count queries
+weighted by its number of patients, so a few tiny groups do not dominate. For count queries
 it equals total absolute error / total true count. Groups whose true answer is 0 are left out of the mean and reported on their own with the
 absolute error. Groups with no patients in a sample (true rate or mean undefined) are left out.
 
@@ -127,7 +127,7 @@ def main():
 
     groups = pd.DataFrame(group_rows)
     keys = ["size", "approach", "k", "epsilon", "seed", "query"]
-    # Size-weighted error (decision 16 Dec): relative error averaged with each group weighted by its number of
+    # Size-weighted error: relative error averaged with each group weighted by its number of
     # patients, so large groups count more; zero groups stay out of both measures.
     # For count queries this equals total absolute error / total true count.
     nonzero = ~groups["true_is_zero"]

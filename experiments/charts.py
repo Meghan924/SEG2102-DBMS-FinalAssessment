@@ -1,7 +1,7 @@
-"""Result charts for the report (Phase 4, Member C).
+"""Result charts for the report (Member C).
 
 Every number is read from the committed results files; nothing is typed in by hand. The only fixed values are the
-operating point approved on 18 Dec (k = 10 for the analyst tier, epsilon = 1 for the researcher tier), used to mark
+setting chosen after the results (k = 10 for the analyst tier, epsilon = 1 for the researcher tier), used to mark
 the chosen setting.
 
     linkage_risk.png              Fig. 3 (O1)      results/linkage_attack.csv
@@ -30,8 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 CHARTS = RESULTS / "charts"
 
-CHOSEN_K = 10            # analyst tier (decision 18 Dec)
-CHOSEN_EPSILON = 1.0     # researcher tier, total for the 12 queries (decision 18 Dec)
+CHOSEN_K = 10            # analyst tier
+CHOSEN_EPSILON = 1.0     # researcher tier, total for the 12 queries
 
 SIZES = ["10k", "40k", "full"]
 SIZE_NAME = {"10k": "10,000", "40k": "40,000", "full": "71,515"}

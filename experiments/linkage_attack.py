@@ -1,6 +1,6 @@
-"""Linkage attack on every release that publishes rows (Phase 4, Member C).
+"""Linkage attack on every release that publishes rows (Member C).
 
-Attacker model (decision 16 Dec): the attacker knows the six quasi-identifiers (QIs) of 1,000 target patients
+Attacker model: the attacker knows the six quasi-identifiers (QIs) of 1,000 target patients
 and knows they are in the release. For each target the attacker finds the rows that could be that patient:
 a row matches when each of the target's QI values is inside the row's value set (a masked row's set is just
 its own value).

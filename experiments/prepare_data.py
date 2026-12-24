@@ -1,4 +1,4 @@
-"""Data preparation and sampling (Phase 3, Member B).
+"""Data preparation and sampling (Member B).
 
 Reads the raw UCI file, applies the cleaning rules from docs/data_notes.md and writes three data sets
 to data/ for every later step (Mondrian, MongoDB and MySQL loaders, experiments):

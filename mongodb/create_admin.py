@@ -1,4 +1,4 @@
-"""Create the MongoDB admin user, once, before authentication is switched on (Phase 3, Member B).
+"""Create the MongoDB admin user, once, before authentication is switched on (Member B).
 
 The admin gets the built-in role dbOwner on hospital_privacy only: it can load data, build views and
 collections, and create roles and users in that database (docs/access_matrix.md, role "admin").

@@ -1,4 +1,4 @@
-"""Build time and query latency of every approach at every data size, in MongoDB and MySQL (Phase 4, Member C).
+"""Build time and query latency of every approach at every data size, in MongoDB and MySQL (Member C).
 
 Query latency: Q1-Q12 run inside the database, logged in as the user who would run them in the tiered design
     raw            clinician            plain GROUP BY / $group                 (also the no-privacy baseline)
@@ -17,7 +17,7 @@ Build time:
            Load time depends on the number of rows, not on k, so k10 stands for every k.
   The real collections and tables are never touched; every bench_ object is dropped at the end.
 
-No extra indexes in either database (decision 18 Dec). Run from the repo root, takes about 20 minutes:
+No extra indexes in either database. Run from the repo root, takes about 20 minutes:
     .venv\\Scripts\\python.exe experiments\\benchmark.py
 
 Writes results/query_latency.csv, results/build_times.csv and results/benchmark_setup.csv. No patient data.

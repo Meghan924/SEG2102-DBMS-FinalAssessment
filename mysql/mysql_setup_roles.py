@@ -1,4 +1,4 @@
-"""Masked views, roles and read-only users in MySQL (Phase 3, Member B, MySQL baseline).
+"""Masked views, roles and read-only users in MySQL (Member B, MySQL baseline).
 
 Builds the same access matrix as mongodb/setup_roles.py (docs/access_matrix.md), logged in as the admin user:
     views  patients_masked_{size}   SQL SECURITY DEFINER, all columns except row_id, encounter_id, patient_nbr;
