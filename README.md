@@ -3,6 +3,12 @@
 SEG2102 Database Management Systems, Final Assessment (Sunway University).
 Group: Tan Kok Feng, Wong Wen Ru, Wong Yu Xuan.
 
+The "Member" labels at the top of the code files show who worked on each part:
+
+- Member A, Wong Wen Ru: research and documentation (literature review, report formatting, this README)
+- Member B, Tan Kok Feng: data preparation, MongoDB and MySQL databases, access tests
+- Member C, Wong Yu Xuan: k-anonymity, differential privacy, linkage attack, accuracy and speed tests, charts
+
 This project tests how a hospital database can give each user role only the view of patient records it needs.
 Three roles read the same data in three different forms:
 
