@@ -351,10 +351,11 @@ Two sets of numbers in the report are worked out from these files and not stored
 
 ## Execution evidence
 
-Every step above was run on 18 December 2026 from commit `0229e16`, following this README in the VS Code terminal
-(Windows PowerShell). The screenshots in `docs/evidence/` show each command and its full output; the prompt shows the
-date and time of every command. Next to each screenshot is a text copy of the same output (`.txt`), saved by the
-command itself. The CSV files in `results/` are the ones this run produced.
+Setup step 7 and steps 1 to 11 were run on 18 December 2026 from commit `0229e16`, following this README in VS Code
+(Windows PowerShell terminal, and the notebook for step 2). Setup steps 1 to 6 had been done earlier on the same
+computer, so the MySQL admin script reports that its user already exists. The screenshots in `docs/evidence/` show each
+command and its output, and the terminal prompt shows the date and time. Next to each terminal screenshot is a text copy
+of the same output (`.txt`), saved by the command itself. The CSV files in `results/` are the ones this run produced.
 
 Changes since that run: on 23 and 24 December the four result charts were redrawn from the same CSV files to fit one
 report column, comments and documents were corrected, an optional `MYSQL_PORT` setting was added, and `tables.py` no
@@ -381,6 +382,6 @@ not change.
 | 11 | `experiments/charts.py` | [16_charts.png](docs/evidence/16_charts.png) | [16_charts.txt](docs/evidence/16_charts.txt) | `results/charts/*.png` |
 | 11 | `experiments/tables.py` | [17_tables.png](docs/evidence/17_tables.png) | [17_tables.txt](docs/evidence/17_tables.txt) | `results/table_*.csv` |
 
-Every random step uses a fixed seed, so running the steps again gives the same results; only the timings differ a
-little between runs and machines. In this run every result except the timing columns came out identical to the
+Every random step uses a fixed seed, so running the steps again gives the same results; only the timings differ
+between runs and machines. In this run every result except the timing columns came out identical to the
 previous run.
