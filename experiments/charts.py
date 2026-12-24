@@ -6,8 +6,8 @@ the chosen setting.
 
     linkage_risk.png              Fig. 3 (O1)      results/linkage_attack.csv
     query_error.png               Fig. 4 (O2)      results/utility_query_errors.csv
-    privacy_utility_tradeoff.png  Fig. 5 (O1+O2)   results/linkage_attack.csv, results/utility_query_errors.csv
-    performance.png               Fig. 6 (O3)      results/query_latency.csv, results/build_times.csv
+    privacy_utility_tradeoff.png  Fig. 6 (O1+O2)   results/linkage_attack.csv, results/utility_query_errors.csv
+    performance.png               Fig. 5 (O3)      results/query_latency.csv, results/build_times.csv
 
 Every chart is drawn for one report column: 3.5 in wide, text about 8 pt, 300 dpi. Data sizes use one blue from light
 to dark plus a marker shape each; approaches use the Fig. 2 colours (blue raw, grey masked, aqua k-anonymity,
@@ -156,7 +156,7 @@ def fig_error(kanon, dp):
     save(fig, "query_error.png")
 
 
-# ------------------------------------------------------------------ Fig. 5: trade-off (O1 + O2)
+# ------------------------------------------------------------------ Fig. 6: trade-off (O1 + O2)
 def fig_tradeoff(link, kanon, masked):
     fig, ax = plt.subplots(figsize=(COLUMN, 2.8), layout="constrained")
     for size in SIZES:
@@ -185,7 +185,7 @@ def fig_tradeoff(link, kanon, masked):
     save(fig, "privacy_utility_tradeoff.png")
 
 
-# ------------------------------------------------------------------ Fig. 6: performance (O3)
+# ------------------------------------------------------------------ Fig. 5: performance (O3)
 def fig_performance():
     lat = pd.read_csv(RESULTS / "query_latency.csv")
     lat = lat[(lat["approach"] != "kanon") | (lat["k"] == CHOSEN_K)]

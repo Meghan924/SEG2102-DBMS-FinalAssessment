@@ -281,8 +281,8 @@ Draws the four result charts from the CSV files and builds the two report tables
 | `results/uniqueness_*.csv`, `charts/uniqueness_*.png` | patients unique on the quasi-identifiers | Methodology |
 | `results/linkage_attack.csv`, `charts/linkage_risk.png` | linkage success and attribute disclosure per release | Fig. 3 |
 | `results/utility_query_errors.csv`, `charts/query_error.png` | query error per k and per epsilon | Fig. 4 |
-| `charts/privacy_utility_tradeoff.png` | risk against error for each k | Fig. 5 |
-| `results/query_latency.csv`, `results/build_times.csv`, `charts/performance.png` | query time and load time | Fig. 6 |
+| `charts/privacy_utility_tradeoff.png` | risk against error for each k | Fig. 6 |
+| `results/query_latency.csv`, `results/build_times.csv`, `charts/performance.png` | query time and load time | Fig. 5 |
 | `results/table_access_tests.csv` | the 18 access tests in both databases | Table A |
 | `results/table_tiered_summary.csv` | each role's release at k = 10 and epsilon = 1 | Table B |
 
