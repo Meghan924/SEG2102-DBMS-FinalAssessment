@@ -21,6 +21,8 @@ Three roles read the same data in three different forms:
 A masked view (IDs removed only) is built as a comparison. Everything runs in MongoDB, with MySQL as a relational
 baseline. Each approach is measured for re-identification risk (linkage attack), query error, access control and speed.
 
+A 9-minute [demo video](https://youtu.be/juvuo2CVIsw) shows the code running and the results.
+
 ## Repository layout
 
 | Folder | Contents |
@@ -32,7 +34,7 @@ baseline. Each approach is measured for re-identification risk (linkage attack),
 | `notebooks/` | data exploration and the uniqueness check |
 | `docs/` | access matrix (roles and the 18 access tests), the 12 analysis queries, data notes, run screenshots in `docs/evidence/` |
 | `results/` | every result as CSV, and the charts in `results/charts/` |
-| `data/` | the dataset goes here (not in the repository, see step 3) |
+| `data/` | the dataset goes here (not in the repository, see setup step 3) |
 
 No patient data is in this repository. `data/` is ignored by git, and every file in `results/` holds aggregates
 only (counts, percentages, errors, timings).
@@ -333,7 +335,7 @@ From `results/table_tiered_summary.csv`, `results/access_tests.csv`, `results/qu
 | researcher | DP answers, epsilon = 1 | no rows released | no rows released | 1.6% (10.3%) | 8.8 / 5.5 ms |
 | comparison | masked view (IDs removed) | 6.10% (20.65%) | 4.6% (17.3%) | 0 (exact) | 223.7 / 136.1 ms |
 
-- Access control: all 18 tests passed in MongoDB (17 of 17; T17 is MySQL only) and in MySQL (18 of 18).
+- Access control: every test passed, 17 of 17 in MongoDB (T17 is MySQL only) and 18 of 18 in MySQL.
 - All 576 benchmark answer sets returned by the databases matched the Python results.
 - Loading the full raw data took 9.1 s in MongoDB and 21.2 s in MySQL.
 
@@ -385,3 +387,9 @@ not change.
 Every random step uses a fixed seed, so running the steps again gives the same results; only the timings differ
 between runs and machines. In this run every result except the timing columns came out identical to the
 previous run.
+
+### Demo video
+
+[Watch the demo video on YouTube (9 minutes)](https://youtu.be/juvuo2CVIsw)
+
+The video shows setup step 7 and steps 1 to 11, run on 25 December 2026 from a new clone of commit `dbbc60e`. The packages, dataset, `.env` file and database logins were set up before recording. The waiting parts are sped up, and the terminal prompt shows the date and time. Apart from the timings and the run date, the results are the same as the files in `results/`.
